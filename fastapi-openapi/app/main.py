@@ -4,9 +4,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(docs_url=None, redoc_url=None)
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
-# Ajouter CORS middleware pour permettre à Zudoku de charger l'OpenAPI spec
+# Add CORS middleware to allow Zudoku to load the OpenAPI spec
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -14,6 +14,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/openapi.json", include_in_schema=False)
+def get_openapi_schema(request: Request) -> dict:
+    # `servers` must be an absolute URL: without it, 
+    # Zudoku cannot construct the URL for requests sent from its interface ("try it") 
+    # and fails with "Failed to construct 'URL': Invalid base URL".
+    schema = app.openapi()
+    return {**schema, "servers": [{"url": str(request.base_url).rstrip("/")}]}
 
 
 @app.get("/swaggerui", response_class=HTMLResponse, include_in_schema=False)
@@ -38,6 +47,15 @@ def get_scalar() -> str:
 
 @app.get("/zudoku", response_class=HTMLResponse, include_in_schema=False)
 def get_zudoku(request: Request) -> str:
-    # Créer une URL absolue pour l'OpenAPI spec
-    openapi_url = request.url_for("openapi")
-    return Zudoku(title="Zudoku", openapi_url=str(openapi_url)).render()
+    openapi_url = str(request.base_url).rstrip("/") + "/openapi.json"
+    return Zudoku(title="Zudoku", openapi_url=openapi_url).render()
+
+@app.get("/")
+def read_root() -> dict:
+    """Test route to verify the API."""
+    return {"message": "Welcome to the OpenAPI Pages!", "status": "ok"}
+
+@app.get("/hello/{name}")
+def hello(name: str) -> dict:
+    """Test route with a parameter."""
+    return {"message": f"Hello {name}!"}

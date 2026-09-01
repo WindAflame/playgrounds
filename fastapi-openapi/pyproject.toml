@@ -1,7 +1,7 @@
 [project]
 name = "fastapi-openapipages"
 version = "0.1.0"
-description = "Add your description here"
+description = "Test app with FastAPI and pypi openapipages with custom compatible pages."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
