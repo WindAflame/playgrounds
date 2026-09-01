@@ -1,4 +1,5 @@
 from openapipages import Elements, RapiDoc, ReDoc, Scalar, SwaggerUI
+from .openapipages.openapi_explorer import OpenApiExplorer
 from .openapipages.zudoku import Zudoku
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
@@ -49,6 +50,10 @@ def get_scalar() -> str:
 def get_zudoku(request: Request) -> str:
     openapi_url = str(request.base_url).rstrip("/") + "/openapi.json"
     return Zudoku(title="Zudoku", openapi_url=openapi_url).render()
+
+@app.get("/openapi-explorer", response_class=HTMLResponse, include_in_schema=False)
+def get_openapi_explorer() -> str:
+    return OpenApiExplorer(title="OpenAPI Explorer").render()
 
 @app.get("/")
 def read_root() -> dict:
