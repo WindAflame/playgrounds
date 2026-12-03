@@ -1,0 +1,5 @@
+:host { display: block; max-width: 960px; margin: 0 auto; padding: 1.5rem; font-family: system-ui, sans-serif; color: #1f2328; }
+header p { color: #59636e; margin-top: 0; }
+nav { display: flex; gap: .5rem; border-bottom: 1px solid #d1d9e0; margin-bottom: 1.5rem; }
+nav a { padding: .5rem 1rem; text-decoration: none; color: inherit; border-bottom: 2px solid transparent; }
+nav a.active { border-bottom-color: #0969da; font-weight: 600; }

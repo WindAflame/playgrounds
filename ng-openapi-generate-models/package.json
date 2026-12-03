@@ -1,0 +1,45 @@
+{
+  "name": "ng-openapi-generate-models",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "generate": "npm run generate:ng-openapi-gen && npm run generate:openapi-generator && npm run generate:openapi-typescript && npm run generate:orval && npm run generate:hey-api",
+    "generate:ng-openapi-gen": "ng-openapi-gen --config ng-openapi-gen.json",
+    "generate:openapi-generator": "openapi-generator-cli generate --generator-key angular",
+    "generate:openapi-typescript": "openapi-typescript asserts/OpenAPI.json -o src/app/api/openapi-typescript/schema.d.ts",
+    "generate:orval": "orval --config orval.config.ts",
+    "generate:hey-api": "openapi-ts"
+  },
+  "private": true,
+  "packageManager": "npm@11.17.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@hey-api/openapi-ts": "^0.99.0",
+    "@openapitools/openapi-generator-cli": "^2.44.0",
+    "ng-openapi-gen": "^1.1.0",
+    "openapi-typescript": "^7.13.0",
+    "orval": "^8.51.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
+  }
+}
